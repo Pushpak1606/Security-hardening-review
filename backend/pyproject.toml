@@ -1,0 +1,22 @@
+[project]
+name = "hotelshield-backend"
+version = "1.0.0"
+description = "HotelShield — Secure Hotel Reservation and Management Backend"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S"]
+ignore = ["S101", "B008", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S105", "S106", "S107", "S311"]
+"app/database/seed.py" = ["S105", "S106"]
